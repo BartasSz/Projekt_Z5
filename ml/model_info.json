@@ -1,0 +1,278 @@
+{
+  "algorytm": "Pipeline(OneHotEncoder + DecisionTreeClassifier)",
+  "parametry": {
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "random_state": 42
+  },
+  "glebokosc_rzeczywista": 8,
+  "liczba_lisci": 24,
+  "walidacja": {
+    "metoda": "StratifiedGroupKFold(n_splits=5, shuffle=True)",
+    "grupy": "krotka 5 cech wejściowych (brak wspólnych wejść między foldami)",
+    "metryka_wyboru": "f1_macro",
+    "random_state": 42,
+    "liczba_probek_treningowych": 800,
+    "zbior_testowy_uzyty": false
+  },
+  "wynik_cv_macro_f1": {
+    "srednia": 0.9896,
+    "odchylenie_std": 0.0091
+  },
+  "uzasadnienie_wyboru": "Wybrano max_depth=None, min_samples_leaf=1 na podstawie najwyższego wyniku macro-F1 w 5-krotnej walidacji StratifiedGroupKFold (0.9896 ± 0.0091).",
+  "metryki_out_of_fold": {
+    "accuracy": 0.99,
+    "balanced_accuracy": 0.9879,
+    "macro_f1": 0.9899,
+    "weighted_f1": 0.99,
+    "auc_macro_ovr": 0.9934
+  },
+  "roc_wybrana_klasa": {
+    "klasa_dodatnia": "rower w plenerze",
+    "strategia": "one-vs-rest",
+    "support_trening": 27,
+    "zbior": "CV out-of-fold (5 foldów na zbiorze treningowym)",
+    "auc": 0.9815
+  },
+  "lista_klas": [
+    "bieganie",
+    "deska SUP w plenerze",
+    "krótki bieg",
+    "rower stacjonarny",
+    "rower w plenerze",
+    "rozciąganie",
+    "spacer",
+    "trening domowy",
+    "trening na siłowni plenerowej",
+    "trening ogólnorozwojowy",
+    "ćwiczenia grupowe"
+  ],
+  "raport_klas_oof": {
+    "bieganie": {
+      "precision": 0.9889,
+      "recall": 0.957,
+      "f1": 0.9727,
+      "support": 93
+    },
+    "deska SUP w plenerze": {
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9796,
+      "support": 25
+    },
+    "krótki bieg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 100
+    },
+    "rower stacjonarny": {
+      "precision": 0.9863,
+      "recall": 1.0,
+      "f1": 0.9931,
+      "support": 72
+    },
+    "rower w plenerze": {
+      "precision": 1.0,
+      "recall": 0.963,
+      "f1": 0.9811,
+      "support": 27
+    },
+    "rozciąganie": {
+      "precision": 0.995,
+      "recall": 0.995,
+      "f1": 0.995,
+      "support": 199
+    },
+    "spacer": {
+      "precision": 0.9737,
+      "recall": 1.0,
+      "f1": 0.9867,
+      "support": 37
+    },
+    "trening domowy": {
+      "precision": 0.9697,
+      "recall": 0.9922,
+      "f1": 0.9808,
+      "support": 129
+    },
+    "trening na siłowni plenerowej": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 14
+    },
+    "trening ogólnorozwojowy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 48
+    },
+    "ćwiczenia grupowe": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 56
+    }
+  },
+  "macierz_pomylek_oof": {
+    "etykiety": [
+      "bieganie",
+      "deska SUP w plenerze",
+      "krótki bieg",
+      "rower stacjonarny",
+      "rower w plenerze",
+      "rozciąganie",
+      "spacer",
+      "trening domowy",
+      "trening na siłowni plenerowej",
+      "trening ogólnorozwojowy",
+      "ćwiczenia grupowe"
+    ],
+    "wiersze_prawda_kolumny_predykcja": [
+      [
+        89,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        72,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        26,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        198,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        37,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        128,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        56
+      ]
+    ]
+  }
+}
